@@ -3,9 +3,25 @@ body {
     justify-content: center;
 
     background-color: #292929;
-    font-family: 'Isometra';
     font-size: 1.5rem;
-    font-weight: bold;
-    color: rgb(31, 31, 31);
 }
 
+.btn-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-section p {
+    color: #E3E3E3;
+}
+
+.btn-section div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-section button {
+    padding: 1rem 2rem;
+}

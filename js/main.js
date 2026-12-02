@@ -1,13 +1,9 @@
-const hmnLog = document.querySelector("#humanLog");
-const cprLog = document.querySelector("#computerLog");
-const hmnSLog = document.querySelector("#humanSLog");
-const cprSLog = document.querySelector("#computerSLog");
-const winLog = document.querySelector("#winner");
-
+const btn1 = document.querySelector('#btn1');
+const btn2 = document.querySelector('#btn2'); 
+const btn3 = document.querySelector('#btn3'); 
 
 let humanScore = 0;
 let computerScore = 0;
-let humanChoice = "";
 let computerChoice = "";
 
 function getComputerChoice() {
@@ -21,16 +17,6 @@ function getComputerChoice() {
         return 'Scissors';
     }
 };
-
-function getHumanChoice(callback) {
-    const rockBtn = document.querySelector("#rock_btn");
-    const paperBtn = document.querySelector("#paper_btn");
-    const scissorsBtn = document.querySelector("#scissors_btn");
-
-    rockBtn.addEventListener("click", () => {callback('Rock')});
-    paperBtn.addEventListener("click", () => {callback('Paper')});
-    scissorsBtn.addEventListener("click", () => {callback('Scissors')});
-}
 
 function playRound(humanChoice, computerChoice) {
     if (humanChoice == computerChoice) {
@@ -57,10 +43,10 @@ function playRound(humanChoice, computerChoice) {
         }
     }
 
-    if (humanChoice == 'Scissor') {
+    if (humanChoice == 'Scissors') {
         if (computerChoice == 'Paper') {
             humanScore++;
-            return 'Human';
+            return;
         } else {
             computerScore++;
             return;
@@ -69,31 +55,29 @@ function playRound(humanChoice, computerChoice) {
 };
 
 function playGame() {
-    let round = 1;
-
-    getHumanChoice((humanChoice) => {
-        if (round > 5) {
-            if (humanScore == computerScore) {
-                winLog.innerHTML = 'Draw'
-            } else if (humanScore > computerScore) {
-                winLog.innerHTML = 'Human'
-            } else {
-                winLog.innerHTML = 'Computer'
-            }
-            return;
-        }
-
-        computerChoice = getComputerChoice();
-        hmnLog.innerHTML = humanChoice;
-        cprLog.innerHTML = computerChoice;
-
-        playRound(humanChoice, computerChoice);
     
-        hmnSLog.innerHTML = humanScore;
-        cprSLog.innerHTML = computerScore;
 
-        round++;
+    btn1.addEventListener("click", () => {
+        computerChoice = getComputerChoice();
+        console.log(computerChoice);
+        playRound('Rock', computerChoice);
+    });
+
+    btn2.addEventListener("click", () => {
+        computerChoice = getComputerChoice();
+        console.log(computerChoice);
+        playRound('Paper', computerChoice);
+    });
+
+    btn3.addEventListener("click", () => {
+        computerChoice = getComputerChoice();
+        console.log(computerChoice);
+        playRound('Scissors', computerChoice);
     });
 };
 
 playGame();
+
+
+
+
