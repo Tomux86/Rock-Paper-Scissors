@@ -4,7 +4,6 @@ const btn3 = document.querySelector('#btn3');
 
 let humanScore = 0;
 let computerScore = 0;
-let computerChoice = "";
 
 function getComputerChoice() {
     let n = Math.random();
@@ -54,29 +53,26 @@ function playRound(humanChoice, computerChoice) {
     }
 };
 
-function playGame() {
+function handleRound(humanChoice) {
+    if (humanScore === 5 || humanScore === 5) return;
+
+    const computerChoice = getComputerChoice();
+
+    console.log(humanChoice, computerChoice);
     
 
-    btn1.addEventListener("click", () => {
-        computerChoice = getComputerChoice();
-        console.log(computerChoice);
-        playRound('Rock', computerChoice);
-    });
+    playRound(humanChoice, computerChoice);
 
-    btn2.addEventListener("click", () => {
-        computerChoice = getComputerChoice();
-        console.log(computerChoice);
-        playRound('Paper', computerChoice);
-    });
+}
 
-    btn3.addEventListener("click", () => {
-        computerChoice = getComputerChoice();
-        console.log(computerChoice);
-        playRound('Scissors', computerChoice);
-    });
+function playGame() {
+    btn1.addEventListener("click", () => handleRound('Rock'));
+    btn2.addEventListener("click", () => handleRound('Paper'));
+    btn3.addEventListener("click", () => handleRound('Scissors'));
 };
 
 playGame();
+
 
 
 
