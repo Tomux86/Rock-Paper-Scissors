@@ -1,19 +1,19 @@
 body {
     display: flex;
     justify-content: center;
+    align-items: center;
+    flex-direction: column;
 
     background-color: #292929;
     font-size: 1.5rem;
+    color: #E3E3E3;
+
 }
 
 .btn-section {
     text-align: center;
     display: flex;
     flex-direction: column;
-}
-
-.btn-section p {
-    color: #E3E3E3;
 }
 
 .btn-section div {
@@ -24,4 +24,24 @@ body {
 
 .btn-section button {
     padding: 1rem 2rem;
+}
+
+.UI {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+}
+
+.UI-winner,
+.UI-div,
+.UI-div div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.UI-div {
+    flex-direction: column;
 }

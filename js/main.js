@@ -54,15 +54,43 @@ function playRound(humanChoice, computerChoice) {
 };
 
 function handleRound(humanChoice) {
-    if (humanScore === 5 || humanScore === 5) return;
+    if(humanScore === 5) {
+        updateUiWinner("Human");
+        return;
+    } else if (computerScore === 5) {
+        updateUiWinner("Computer");
+        return;
+    }
 
     const computerChoice = getComputerChoice();
-
-    console.log(humanChoice, computerChoice);
-    
-
     playRound(humanChoice, computerChoice);
+    updateUI(humanChoice, computerChoice);
+}
 
+function updateUI(humanChoice, computerChoice) {
+    const uiHmnChoiceText = document.querySelector("#UI-hmnChoiceText");
+    const uiHmnScoreText = document.querySelector("#UI-hmnScoreText");
+
+    const uiCmpChoiceText = document.querySelector("#UI-cmpChoiceText");
+    const uiCmpScoreText = document.querySelector("#UI-cmpScoreText");
+
+    uiHmnChoiceText.style.color = "#B56767";
+    uiHmnScoreText.style.color = "#B56767";
+
+    uiCmpChoiceText.style.color = "#B56767";
+    uiCmpScoreText.style.color = "#B56767";
+
+    uiHmnChoiceText.textContent = humanChoice;
+    uiHmnScoreText.textContent = humanScore;
+
+    uiCmpChoiceText.textContent = computerChoice;
+    uiCmpScoreText.textContent = computerScore; 
+}
+
+function updateUiWinner(winner) {
+    const uiWinnerText = document.querySelector("#UI-winnerText");
+    uiWinnerText.style.color = "#B56767";
+    uiWinnerText.textContent = winner;
 }
 
 function playGame() {
