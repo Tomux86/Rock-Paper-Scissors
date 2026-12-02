@@ -18,38 +18,20 @@ function getComputerChoice() {
 };
 
 function playRound(humanChoice, computerChoice) {
+    const winsAgainst = {
+        Rock: 'Scissors',
+        Paper: 'Rock',
+        Scissors: 'Paper'
+    };
+
     if (humanChoice == computerChoice) {
         return;
     }
 
-    if (humanChoice == 'Rock') {
-        if (computerChoice == 'Scissors') {
-            humanScore++;
-            return;
-        } else {
-            computerScore++;
-            return;
-        }
-    }
-
-    if (humanChoice == 'Paper') {
-        if (computerChoice == 'Rock') {
-            humanScore++;
-            return;
-        } else {
-            computerScore++;
-            return;
-        }
-    }
-
-    if (humanChoice == 'Scissors') {
-        if (computerChoice == 'Paper') {
-            humanScore++;
-            return;
-        } else {
-            computerScore++;
-            return;
-        }
+    if (winsAgainst[humanChoice] === computerChoice) {
+        humanScore++;
+    } else {
+        computerScore++;
     }
 };
 
